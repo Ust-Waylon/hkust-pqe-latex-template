@@ -1,0 +1,45 @@
+\chapter{Preliminaries}\label{chap:preliminaries}
+
+% -------------------------------------------------------------------------
+% Tip: Establish clean, consistent notation here so every subsequent chapter
+% can refer back to the same symbols and problem formulation.
+% -------------------------------------------------------------------------
+
+This chapter introduces the foundational concepts, mathematical notation, and problem formulation used throughout this report. Section~\ref{sec:problem-definition} formally defines [Your Research Problem], and Section~\ref{sec:related-concepts} clarifies its relationship with closely related paradigms.
+
+\section{Problem Definition}\label{sec:problem-definition}
+
+Let $\mathcal{X} = \{x_1, x_2, \ldots, x_N\}$ denote the input space (or set of entities) of size $N$, and let $\mathcal{Y}$ denote the target output space. An observation or instance $S_j$ is represented as a structured object (e.g., a sequence $S_j = \langle s_{j,1}, s_{j,2}, \ldots, s_{j,L} \rangle$ with $s_{j,t} \in \mathcal{X}$).
+
+\begin{definition}[Formal Problem Statement]\label{def:problem}
+Given an input instance $S_j$ and optional auxiliary context $C_j$, the objective of [Your Research Task] is to learn a scoring or predictive mapping $f_{\theta} : (S_j, C_j) \mapsto \hat{y}_j \in \mathcal{Y}$ parameterized by $\theta$ that minimizes the expected task loss $\mathcal{L}(\hat{y}_j, y_j)$.
+\end{definition}
+
+As a quick reference, Table~\ref{tab:notation} summarizes the core notation used throughout the report.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Symbol} & \textbf{Description} \\
+        \midrule
+        $\mathcal{X}, \mathcal{Y}$ & Input domain and output space \\
+        $S_j$ & The $j$-th input instance (e.g., sequence, graph, or sample) \\
+        $d$ & Dimensionality of learned latent representations \\
+        $f_{\theta}(\cdot)$ & Model parameterized by learnable weights $\theta$ \\
+        $\mathcal{L}(\cdot)$ & Training objective / loss function \\
+        \bottomrule
+    \end{tabular}
+    \caption{Summary of frequently used mathematical notation.}
+    \label{tab:notation}
+\end{table}
+
+\section{Relationship to Closely Related Tasks}\label{sec:related-concepts}
+
+It is often helpful in a PQE report to explicitly distinguish your target problem from adjacent research areas along key dimensions:
+
+\begin{itemize}
+    \item \textbf{Task Setting:} Contrast the input assumptions, supervision signals, or deployment constraints of [Your Task] against [Related Task].
+    \item \textbf{Data Characteristics:} Highlight differences in scale, sparsity, modality, or temporal structure.
+    \item \textbf{Evaluation Setup:} Clarify differences in train/validation/test splitting or evaluation protocols.
+\end{itemize}

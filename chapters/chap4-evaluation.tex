@@ -1,0 +1,57 @@
+\chapter{Evaluation Protocols}\label{chap:evaluation}
+
+% -------------------------------------------------------------------------
+% Tip: Summarize standard datasets, preprocessing pipelines, baselines,
+% and evaluation metrics (accuracy, efficiency, robustness, fairness, etc.).
+% -------------------------------------------------------------------------
+
+To rigorously compare methods in [Your Research Topic], standardized benchmarks and evaluation protocols are essential. Section~\ref{sec:datasets} summarizes widely adopted public datasets, and Section~\ref{sec:metrics} details the primary evaluation metrics.
+
+\section{Benchmark Datasets}\label{sec:datasets}
+
+Briefly describe the commonly used public datasets, data sources (footnotes with \texttt{\textbackslash url} work cleanly out of the box), and standard preprocessing/splitting procedures.
+
+\begin{itemize}
+    \item \textbf{Dataset A}\footnote{\url{https://example.org/dataset-a}}: Describe the domain, collection source, and typical preprocessing steps.
+    \item \textbf{Dataset B}\footnote{\url{https://example.org/dataset-b}}: Describe key properties such as scale, sparsity, or auxiliary modalities.
+    \item \textbf{Dataset C}\footnote{\url{https://example.org/dataset-c}}: Describe how it complements Datasets A and B in evaluation.
+\end{itemize}
+
+Table~\ref{tab:dataset-stats} presents an example dataset table using \texttt{multirow} and \texttt{booktabs}.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{llrrr}
+        \toprule
+        \textbf{Domain} & \textbf{Dataset} & \textbf{\# Samples} & \textbf{\# Entities} & \textbf{Avg. Length} \\
+        \midrule
+        \multirow{2}{*}{Domain 1}
+        & Dataset A & 100,000 & 12,345 & 5.20 \\
+        & Dataset B & 250,000 & 45,678 & 8.40 \\
+        \midrule
+        Domain 2 & Dataset C & 50,000 & 8,910 & 12.15 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Summary statistics of representative benchmark datasets (placeholder values).}
+    \label{tab:dataset-stats}
+\end{table}
+
+\section{Evaluation Metrics}\label{sec:metrics}
+
+Group evaluation metrics by what they measure (e.g., effectiveness/accuracy, efficiency/scalability, or diversity/robustness).
+
+\subsection{Primary Effectiveness Metrics}\label{sec:metrics-accuracy}
+
+\begin{itemize}
+    \item \textbf{Metric 1 (e.g., Accuracy / Hit Rate@K):} Define the metric formally and explain its strengths and caveats:
+    \begin{equation}\label{eq:metric1}
+        \text{Metric}_1 = \frac{1}{N} \sum_{j=1}^{N} \mathbbm{1}\!\left[\hat{y}_j = y_j\right],
+    \end{equation}
+    where $N$ is the number of test instances and $\mathbbm{1}[\cdot]$ is the indicator function.
+
+    \item \textbf{Metric 2 (e.g., Ranking / Regression Metric):} Define your second core metric and contrast what aspect of performance it captures relative to Metric 1.
+\end{itemize}
+
+\subsection{Secondary Metrics (Efficiency, Diversity, or Robustness)}\label{sec:metrics-secondary}
+
+Discuss complementary dimensions such as inference latency, memory footprint, calibration, diversity, or out-of-distribution robustness.

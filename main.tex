@@ -1,0 +1,102 @@
+% =========================================================================
+% HKUST PQE Report & Thesis LaTeX Template
+%
+% Usage:
+%   - PQE Report mode (default):
+%       \documentclass[PQE]{ustthesis}
+%       Places the Abstract right after the Title Page and omits the
+%       Copyright, Authorization, Signature, and Acknowledgments pages.
+%
+%   - Standard HKUST Thesis mode:
+%       \documentclass{ustthesis}
+%       Includes Copyright, Authorization, Signature, and Acknowledgments.
+%
+%   - Interdisciplinary Program Office option (can be combined with PQE):
+%       \documentclass[PQE,ProgramOffice]{ustthesis}
+%       Prints "<Name> Program Office" instead of "Department of <Name>".
+% =========================================================================
+
+\documentclass[PQE]{ustthesis}
+
+% Load packages, page layout, typography, and custom macros
+\input{preamble}
+
+% =========================================================================
+% Document Metadata — Replace all placeholders below with your own details
+% =========================================================================
+
+\title{A Survey on [Your Research Topic]}
+\author{Your Full Name}
+
+% Select your degree (\PhD or \MPhil):
+\degree{\PhD}
+% \degree{\MPhil}
+
+\subject{Computer Science and Engineering}
+\department{Computer Science and Engineering}
+
+\advisor{Prof. Supervisor Name}
+\depthead{Prof. Department Head Name}
+\defencedate{2026}{04}{01}      % Format: \defencedate{YYYY}{MM}{DD}
+
+% Optional: Customize the submission line on the Title Page.
+% In [PQE] mode, the default is "A PhD Qualifying Examination Report Submitted to".
+% In standard thesis mode (\documentclass{ustthesis}), the default is "A Thesis Submitted to".
+% Uncomment below if you need a different wording:
+% \documenttype{A Thesis Submitted to}
+
+% Optional: Place page numbers above the bottom margin instead of below it.
+% \PNumberAboveBottomMargin
+
+% =========================================================================
+% Document Body
+% =========================================================================
+
+\begin{document}
+
+% --- 1. Title Page & Abstract ---
+% Defining \ThesisAbstract places the Abstract immediately after the Title Page.
+\def\ThesisAbstract{\input{chapters/abstract}}
+\maketitle
+
+% --- 2. Dedication (Optional) ---
+% \dedication
+% Dedicated to ...
+% \enddedication
+
+% --- 3. Acknowledgments (Automatically omitted in [PQE] mode) ---
+\ifPQE
+\else
+  \input{chapters/acknowledgments}
+\fi
+
+% --- 4. Table of Contents, List of Figures, and List of Tables ---
+\tableofcontents
+% Uncomment the lines below if you want a List of Figures / List of Tables:
+% \listoffigures
+% \listoftables
+
+% --- 5. Main Chapters ---
+% Organize your report into modular chapter files inside `chapters/`.
+\input{chapters/chap1-introduction}
+\input{chapters/chap2-preliminaries}
+\input{chapters/chap3-methodology}
+\input{chapters/chap4-evaluation}
+\input{chapters/chap5-challenges}
+\input{chapters/chap6-conclusion}
+
+% --- 6. References ---
+% Recommended styles: `plain`, `IEEEtran`, or `abbrv`.
+\bibliographystyle{plain}
+\bibliography{references}
+
+% --- 7. Appendix (Optional) ---
+% \appendix
+% \input{chapters/appendix}
+
+% --- 8. Biography (Optional) ---
+% \biography
+% Brief biography of the author.
+% \endbiography
+
+\end{document}

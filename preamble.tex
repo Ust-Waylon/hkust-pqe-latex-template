@@ -1,0 +1,59 @@
+% =========================================================================
+% preamble.tex — Packages, Page Layout, Typography, and Custom Macros
+% =========================================================================
+
+% --- Page Geometry ---
+% Standard A4 layout following HKUST guidelines (247mm textheight, 145mm textwidth).
+% For a bound thesis, use left=40mm, right=25mm (as below).
+% For an electronic-only PQE report with symmetric margins, you may switch to:
+%   \usepackage[a4paper, top=25mm, bottom=25mm, left=32.5mm, right=32.5mm, footskip=12mm]{geometry}
+\usepackage[a4paper, top=25mm, bottom=25mm, left=40mm, right=25mm, footskip=12mm]{geometry}
+
+% --- Typography (Palatino serif + Euler math + Helvetica sans + Courier mono) ---
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\rmdefault}{ppl}
+\usepackage[scaled]{helvet}
+\usepackage{courier}
+\usepackage{eulervm}
+\usepackage{microtype}          % Improves line-breaking and avoids overfull boxes
+
+% --- Math & Theorems ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}             % Provides unnumbered proof environment
+\usepackage{bbm}
+% Note: ustthesis.cls already defines `definition`, `theorem`, `lemma`,
+% `algo`, and `conjecture` environments.
+
+% --- Figures & Tables ---
+\usepackage{graphicx}
+\usepackage{subcaption}         % Modern replacement for deprecated `subfigure`
+\usepackage{booktabs}           % Publication-quality horizontal rules
+\usepackage{multirow}           % Multi-row cells in tables
+\usepackage{capt-of}
+\usepackage{xcolor}
+
+% --- Algorithms ---
+\usepackage{algorithm}
+\usepackage[noend]{algorithmic}
+
+% --- Utilities & Lists ---
+\usepackage{enumitem}           % Flexible itemize/enumerate lists
+\usepackage{calc}
+\usepackage{ifthen}
+
+% --- Citations & Hyperlinks ---
+\usepackage{cite}               % Automatically sorts and compresses numeric citations
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=green!45!black,
+    urlcolor=blue!60!black,
+    bookmarksnumbered=true
+]{hyperref}
+\pdfstringdefDisableCommands{\def\nbi{}} % Prevent hyperref bookmark warnings from ustthesis.cls
+
+% --- Custom Helper Macros ---
+% Highlight draft notes or placeholders during writing; redefine to #1 before submission.
+\newcommand{\todo}[1]{\textcolor{red!75!black}{\textbf{[TODO: #1]}}}

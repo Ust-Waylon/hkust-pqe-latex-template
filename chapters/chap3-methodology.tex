@@ -1,0 +1,107 @@
+\chapter{Categorization of Existing Approaches}\label{chap:methodology}
+
+% -------------------------------------------------------------------------
+% Tip: For a PQE survey, organize this chapter around a clear taxonomy
+% (e.g., Classic vs. Modern, or Paradigm A vs. Paradigm B). For a PQE
+% research proposal, you can split literature review and proposed method
+% into separate chapters.
+% -------------------------------------------------------------------------
+
+In this chapter, we systematically categorize existing approaches for [Your Research Topic] into two major paradigms: \textit{Paradigm A} (Section~\ref{sec:paradigm-a}) and \textit{Paradigm B} (Section~\ref{sec:paradigm-b}). For each category, we analyze representative methods, mathematical formulations, strengths, and limitations.
+
+\section{Paradigm A: Foundational and Core Methods}\label{sec:paradigm-a}
+
+\subsection{Conventional Approaches}\label{sec:conventional}
+
+Summarize early or classical approaches here \cite{knuth1984texbook}. Discuss both their advantages (e.g., simplicity, interpretability, efficiency) and key limitations (e.g., limited expressiveness or poor scalability).
+
+\subsection{Modern Deep Learning Approaches}\label{sec:deep-learning}
+
+Introduce modern neural architectures and unifying design patterns \cite{goodfellow2016deep,vaswani2017attention}. Below are clean examples of display equations, theorem/proof environments, and pseudocode that you can adapt for your own report.
+
+\subsubsection{Representative Formulation}
+
+Given an input instance $S_j$, an encoder produces a latent representation $e_j \in \mathbb{R}^d$, and a prediction module computes candidate scores:
+\begin{equation}\label{eq:score}
+    z_{j,k} = g_{\phi}(e_j, v_k), \qquad \forall k \in \{1, \ldots, |\mathcal{Y}|\},
+\end{equation}
+where $v_k \in \mathbb{R}^d$ denotes the representation of candidate $k$. Training typically minimizes a cross-entropy or ranking objective:
+\begin{equation}\label{eq:loss}
+    \mathcal{L}(\theta) = -\frac{1}{|\mathcal{D}|} \sum_{(S_j, y_j) \in \mathcal{D}} \log \frac{\exp(z_{j, y_j})}{\sum_{k=1}^{|\mathcal{Y}|} \exp(z_{j, k})}.
+\end{equation}
+
+You can reference equations cleanly using \texttt{\textbackslash eqref}: e.g., Equation~\eqref{eq:score} and Equation~\eqref{eq:loss}.
+
+\begin{theorem}[Example Theoretical Property]\label{thm:example}
+State a key proposition, convergence guarantee, or complexity bound relevant to your topic here.
+\end{theorem}
+
+\begin{proof}
+Provide a concise proof sketch or refer to the detailed derivation in the appendix.
+\end{proof}
+
+Algorithm~\ref{alg:example} demonstrates how to format pseudocode using the \texttt{algorithm} and \texttt{algorithmic} packages.
+
+\begin{algorithm}[htbp]
+    \caption{Example Training / Inference Procedure}
+    \label{alg:example}
+    \begin{algorithmic}[1]
+        \REQUIRE Dataset $\mathcal{D}$, learning rate $\eta$, number of epochs $T$
+        \ENSURE Trained model parameters $\theta$
+        \STATE Initialize parameters $\theta$
+        \FOR{$t = 1$ to $T$}
+            \FOR{each mini-batch $\mathcal{B} \subset \mathcal{D}$}
+                \STATE Compute representations $e_j$ and prediction scores $z_{j,k}$ via Eq.~\eqref{eq:score}
+                \STATE Evaluate batch loss $\mathcal{L}_{\mathcal{B}}(\theta)$ via Eq.~\eqref{eq:loss}
+                \STATE Update $\theta \leftarrow \theta - \eta \nabla_{\theta} \mathcal{L}_{\mathcal{B}}(\theta)$
+            \ENDFOR
+        \ENDFOR
+        \RETURN $\theta$
+    \end{algorithmic}
+\end{algorithm}
+
+\subsection{Comparative Summary of Paradigm A}\label{sec:summary-a}
+
+Table~\ref{tab:method-comparison} illustrates a comparative summary formatted with the \texttt{booktabs} package and \texttt{\textbackslash resizebox}.
+
+\begin{table}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lp{5.5cm}p{5.5cm}}
+        \toprule
+        \textbf{Method Category} & \textbf{Strengths} & \textbf{Limitations} \\
+        \midrule
+        Category A-1 & Simple, interpretable, fast inference. & Limited capacity for complex non-linear patterns. \\
+        \midrule
+        Category A-2 & Strong sequential or structural modeling capability. & Higher training cost; sensitive to hyperparameters. \\
+        \midrule
+        Category A-3 & Captures long-range dependencies; highly parallelizable. & Quadratic complexity or data-hungry in sparse regimes. \\
+        \bottomrule
+    \end{tabular}
+    }
+    \caption{Pros and cons of representative approaches under Paradigm A.}
+    \label{tab:method-comparison}
+\end{table}
+
+\section{Paradigm B: Extended and Emerging Methods}\label{sec:paradigm-b}
+
+Discuss a second major family of methods—for example, auxiliary-information-driven, multi-modal, or foundation-model-based approaches. Figure~\ref{fig:subfig-example} demonstrates how to place side-by-side subfigures cleanly using the \texttt{subcaption} package.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/example-diagram}
+        \caption{Variant or setting (a).}
+        \label{fig:subfig-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/example-diagram}
+        \caption{Variant or setting (b).}
+        \label{fig:subfig-b}
+    \end{subfigure}
+    \caption{Example side-by-side subfigure layout using \texttt{subcaption}. You can refer to Figure~\ref{fig:subfig-a} and Figure~\ref{fig:subfig-b} individually.}
+    \label{fig:subfig-example}
+\end{figure}
